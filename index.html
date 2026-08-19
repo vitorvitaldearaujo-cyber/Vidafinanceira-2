@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Vida Financeira</title>
+<style>
+:root{--primary:#0f766e;--primary2:#14b8a6;--bg:#f4f7f8;--card:#fff;--text:#14202b;--muted:#6b7785;--danger:#dc2626;--income:#15803d;--line:#e5e7eb;--shadow:0 8px 28px #102a430f;--radius:18px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+[data-theme="dark"]{--primary:#14b8a6;--primary2:#0f766e;--bg:#0d1518;--card:#172126;--text:#edf6f5;--muted:#9eb0b4;--danger:#f87171;--income:#4ade80;--line:#29383d;--shadow:0 8px 28px #00000033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:16px}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}
+.app{max-width:680px;margin:auto;min-height:100vh;padding-bottom:86px}.top{padding:18px 16px 8px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:21px}.hello{padding:12px 18px 15px}.hello small{color:var(--muted)}.hello h1{font-size:clamp(24px,6vw,32px);margin:5px 0;font-weight:900}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);color:var(--text)}
+.top-actions {display: flex; gap: 8px; align-items: center;}
+main{padding:8px 18px}.card{background:var(--card);border:1px solid #00000006;border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:14px}
+.balance{background:linear-gradient(135deg,var(--primary),#115e59);color:white}.balance .muted{color:#d8fffb}.balance .money{font-size:31px;font-weight:900;margin:7px 0 14px}.row{display:flex;gap:10px}.stat{flex:1;background:#ffffff18;border-radius:14px;padding:10px}.stat b{display:block;margin-top:3px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 5px;color:var(--text)}.quick span{display:block;font-size:22px;margin-bottom:4px}
+h2{font-size:18px;margin:0 0 12px}.sectiontitle{display:flex;justify-content:space-between;align-items:center}.sectiontitle button{background:none;color:var(--primary);font-weight:800}
+.progress{height:9px;background:#e7ecee;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--primary);border-radius:99px}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .left{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:13px;background:#e7f7f5;display:grid;place-items:center}.amount{font-weight:850}.income{color:var(--income)}.expense{color:var(--danger)}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(620px,100%);height:74px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}.bottom button{background:var(--card);color:var(--muted);font-size:11px}.bottom button.active{color:var(--primary);font-weight:900}.bottom span{display:block;font-size:21px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.fab{position:fixed;right:max(18px,calc((100vw - 620px)/2 + 18px));bottom:91px;width:58px;height:58px;border-radius:20px;background:var(--primary);color:#fff;font-size:29px;box-shadow:0 10px 25px #0f766e55;z-index:10}
+label{font-weight:750;font-size:13px;display:block;margin:11px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--primary)}textarea{min-height:75px}.btn{padding:12px 15px;border-radius:13px;font-weight:800}.primary{background:var(--primary);color:#fff}.secondary{background:#e8f5f3;color:var(--primary)}.danger{background:#fee2e2;color:#991b1b}.full{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.badge{font-size:11px;border-radius:99px;padding:4px 8px;background:#edf2f3;color:#52606d}.hide-values .money,.hide-values .amount,.hide-values .private-value,.hide-values .numeric-value,.hide-values #health,.hide-values #goalTotal,.hide-values #cardTotal,.hide-values #incomeTotal,.hide-values #expenseTotal,.hide-values #balance,.hide-values #anaIncome,.hide-values #anaExpense{filter:blur(8px);user-select:none}.notice{padding:12px;border-radius:14px;background:#fff7ed;color:#9a3412;font-size:13px}.success{background:#ecfdf5;color:#166534}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:50}.modal.open{display:flex}.sheet{background:var(--bg);width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{background:var(--card);width:38px;height:38px;border-radius:12px;color:var(--text)}
+.lock{position:fixed;inset:0;background:linear-gradient(145deg,#0b3f3b,#0f766e);z-index:100;display:none;color:white;align-items:center;justify-content:center;padding:25px}.lock.show{display:flex}.lockbox{width:min(420px,100%);text-align:center}.lockbox .logo{font-size:58px}.pin{font-size:32px;letter-spacing:12px;text-align:center;background:#ffffff22;color:white;border:1px solid #ffffff55;padding:14px;border-radius:14px}.lock button{margin-top:10px}.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px auto;max-width:360px}.pinpad button{height:72px;border-radius:20px;background:#ffffff25;color:white;border:1px solid #ffffff40;font-size:28px;font-weight:800}.pinpad button:active{transform:scale(.96)}.error{color:#fecaca;min-height:20px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);background:#16232d;color:white;padding:12px 16px;border-radius:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.receipt-thumb{width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#00000010}.receiptModal .sheet{z-index:56}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calc input{grid-column:1/-1;font-size:24px;text-align:right}.calc button{padding:15px;border-radius:13px;background:var(--card);border:1px solid var(--line);color:var(--text)}.calc .op{background:var(--secondary);color:var(--primary);font-weight:900}
+canvas{width:100%;height:190px}.setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.switch{appearance:none;width:48px;height:27px;border-radius:20px;background:#ccd5d8;position:relative;padding:0}.switch:checked{background:var(--primary)}.switch:before{content:"";position:absolute;width:21px;height:21px;background:white;border-radius:50%;left:3px;top:3px;transition:.2s}.switch:checked:before{left:24px}
+@media(min-width:621px){body{padding-top:10px}.app{box-shadow:0 0 50px #00000008}}
+</style>
+</head>
+<body data-theme="light">
+<div class="app" id="app">
+<header class="top">
+  <div class="brand">Vida Financeira</div>
+  <div class="top-actions">
+    <button class="iconbtn" id="themeToggleBtn" title="Modo Claro/Escuro">🌙</button>
+    <button class="iconbtn" id="eyeBtn" title="Modo Olho Mágico">👁️</button>
+  </div>
+</header>
+<div class="hello"><small id="greeting">Olá!</small><h1 id="userGreeting">Vamos cuidar das suas finanças?</h1></div>
+
+<main>
+<section class="page active" id="homePage">
+<div class="card balance"><div class="muted">Saldo total</div><div class="money" id="balance">R$ 0,00</div><div class="row"><div class="stat"><small>Receitas</small><b id="incomeTotal">R$ 0,00</b></div><div class="stat"><small>Despesas</small><b id="expenseTotal">R$ 0,00</b></div></div></div>
+<div class="quick">
+<button onclick="openTransaction('expense')"><span>🔴</span>Despesa</button>
+<button onclick="openTransaction('income')"><span>🟢</span>Receita</button>
+<button onclick="openTransaction('transfer')"><span>🔄</span>Transferir</button>
+<button onclick="showPage('analysis')"><span>📊</span>Analisar</button>
+</div>
+<div class="card"><div class="sectiontitle"><h2>❤️ Saúde financeira</h2><button onclick="showPage('analysis')">Ver</button></div><div class="money" id="health">0/100</div><div class="progress"><i id="healthBar" style="width:0%"></i></div><p class="muted" id="healthText">Registre movimentações para gerar sua análise.</p></div>
+<div class="grid2"><div class="card"><h2>💳 Cartões</h2><b id="cardTotal" class="numeric-value">R$ 0,00</b><p class="muted">Fatura atual</p></div><div class="card"><h2>🎯 Metas</h2><b id="goalTotal">0</b><p class="muted">metas cadastradas</p></div></div>
+<div class="card"><div class="sectiontitle"><h2>📅 Próximos pagamentos</h2><button onclick="showPage('plan')">Ver todos</button></div><div id="upcoming" class="list"></div></div>
+<div class="card"><div class="sectiontitle"><h2>🧾 Últimas movimentações</h2><button onclick="openHistoryModal()">Ver histórico</button></div><div id="recent" class="list"></div></div>
+</section>
+
+<section class="page" id="analysisPage">
+<div class="card"><div class="sectiontitle"><h2>📊 Análises</h2><button onclick="openSearch()">🔎 Buscar</button></div><div class="grid2"><div><small class="muted">Receitas</small><h2 id="anaIncome">R$ 0</h2></div><div><small class="muted">Despesas</small><h2 id="anaExpense">R$ 0</h2></div></div><canvas id="chart" width="600" height="240"></canvas></div>
+<div class="card"><h2>🧠 Insights</h2><div id="insights" class="list"></div></div>
+<div class="card"><h2>📈 Gastos por categoria</h2><div id="categories" class="list"></div></div>
+</section>
+
+<section class="page" id="planPage">
+<div class="card"><div class="sectiontitle"><h2>🎯 Metas financeiras</h2><button class="secondary btn" onclick="openGoal()">+ Meta</button></div><div id="goals" class="list"></div></div>
+<div class="card"><div class="sectiontitle"><h2>💰 Orçamentos</h2><button class="secondary btn" onclick="openBudget()">+ Orçamento</button></div><div id="budgets" class="list"></div></div>
+<div class="card"><div class="sectiontitle"><h2>📅 Contas a pagar/receber</h2><button class="secondary btn" onclick="openBill()">+ Conta</button></div><div id="bills" class="list"></div></div>
+</section>
+
+<section class="page" id="settingsPage">
+<div class="card">
+  <div class="sectiontitle" style="cursor:pointer" onclick="toggleProfileDetails()">
+    <h2>👤 Ficha de cadastro de usuário</h2>
+    <span id="profileToggleIcon">▼</span>
+  </div>
+  <div id="profileSummary" style="font-weight:bold; margin-top:5px; color:var(--primary);">
+    <!-- Nome do usuário escolhido -->
+  </div>
+  <div id="profileDetails" style="display:none; margin-top:12px;">
+    <label>Nome completo</label><input id="profileName">
+    <label>Endereço</label><input id="profileAddress">
+    <label>Ocupação</label><input id="profileJob">
+    <label>Salário da carteira</label><input id="profileSalary" inputmode="decimal">
+    <label>Empresa onde trabalha</label><input id="profileCompany">
+    <button class="btn primary full" onclick="saveProfile()" style="margin-top:10px">Salvar perfil</button>
+  </div>
+</div>
+<div class="card">
+  <h2>🧮 Calculadora financeira</h2>
+  <div class="calc">
+    <input id="calcDisplay" readonly value="0">
+    <button onclick="calcKey('7')">7</button><button onclick="calcKey('8')">8</button><button onclick="calcKey('9')">9</button><button class="op" onclick="calcKey('/')">÷</button>
+    <button onclick="calcKey('4')">4</button><button onclick="calcKey('5')">5</button><button onclick="calcKey('6')">6</button><button class="op" onclick="calcKey('*')">×</button>
+    <button onclick="calcKey('1')">1</button><button onclick="calcKey('2')">2</button><button onclick="calcKey('3')">3</button><button class="op" onclick="calcKey('-')">−</button>
+    <button onclick="calcKey('0')">0</button><button onclick="calcKey('.')">.</button><button onclick="calcKey('C')">C</button><button class="op" onclick="calcKey('+')">+</button>
+    <button class="primary" style="grid-column:1/-1" onclick="calcKey('=')">=</button>
+  </div>
+</div>
+<div class="card"><h2>📅 Calendário e lembretes</h2><input id="calendarDate" type="date"><label>Nome do lembrete</label><input id="remName" placeholder="Ex.: pagar energia"><label>Horário</label><input id="remTime" type="time"><button class="btn primary full" onclick="addReminder()">🔔 Criar lembrete</button><div id="reminders" class="list" style="margin-top:10px"></div></div><div class="card"><h2>🗂️ Categorias e pagamentos</h2><button class="btn secondary" onclick="manageCategories()">✏️ Editar categorias</button> <button class="btn secondary" onclick="managePayments()">💳 Formas de pagamento</button></div><div class="card"><h2>💳 Cartões de crédito</h2><button class="btn primary full" onclick="manageCards()">+ Adicionar / editar cartões</button></div><div class="card"><h2>🔐 Segurança</h2><div class="setting"><div><b>Biometria</b><br><small class="muted">WebAuthn quando disponível</small></div><button class="btn secondary" onclick="tryBiometric()">Configurar</button></div><div class="setting"><div><b>Bloqueio automático</b><br><small class="muted">Tempo sem atividade</small></div><select id="autoLock" style="width:120px"><option value="0">Nunca</option><option value="1">1 min</option><option value="5">5 min</option><option value="15">15 min</option></select></div><div class="setting"><div><b>Olho Mágico ao abrir</b></div><input class="switch" id="eyeAuto" type="checkbox" onchange="saveSettings()"></div><button class="btn secondary full" onclick="changePin()">Alterar PIN</button></div>
+<div class="card"><h2>🎨 Aparência</h2><div class="setting"><div><b>Modo escuro</b></div><input class="switch" id="darkMode" type="checkbox" onchange="toggleDark()"></div><label>Fonte</label><select id="fontChoice" onchange="saveSettings()"><option value="system-ui">Sistema</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option></select><label>Tamanho da fonte</label><input id="fontSize" type="range" min="14" max="21" value="16" oninput="applyFont()"></div>
+<div class="card"><h2>💾 Dados</h2><div class="actions"><button class="btn secondary" onclick="exportData()">Exportar backup</button><label class="btn secondary" style="margin:0">Importar backup<input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)"></label><button class="btn secondary" onclick="exportCSV()">Exportar CSV</button></div><p class="muted">Seus dados são armazenados localmente no aparelho.</p></div>
+<div class="card">
+  <h2>ℹ️ Sobre</h2>
+  <p class="muted">Vida Financeira • versão 1.0<br>Aplicativo offline em HTML, CSS e JavaScript.</p>
+  <p class="muted" style="margin-top:8px;">Criado por: <b>Vitor.v.araujo</b><br>Email para críticas ou sugestões: <a href="mailto:vitorvitaldearaujo43@gmail.com" style="color:var(--primary);">vitorvitaldearaujo43@gmail.com</a></p>
+  <p class="muted" style="margin-top:8px; font-weight:bold; color:var(--primary);">💚 Muito obrigado por usar o app Vida Financeira!</p>
+</div>
+</section>
+</main>
+
+<button class="fab" onclick="openTransaction()">+</button>
+<nav class="bottom"><button class="active" data-page="home"><span>🏠</span>Início</button><button data-page="transaction"><span>➕</span>Lançar</button><button data-page="analysis"><span>📊</span>Análises</button><button data-page="plan"><span>🎯</span>Planejamento</button><button data-page="settings"><span>⚙️</span>Config.</button></nav>
+</div>
+
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Novo lançamento</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="modal" id="receiptModal" style="z-index:55"><div class="sheet"><div class="sheethead"><h2 id="receiptModalTitle">🧾 Comprovante</h2><button class="close" onclick="closeReceiptModal()">✕</button></div><div id="receiptModalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="lock" id="lock"><div class="lockbox"><div class="logo">💚</div><h1>Vida Financeira</h1><p id="lockWelcome">Seu dinheiro, sob seu controle.</p><input class="pin" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••••" readonly><div id="pinPad" class="pinpad"></div><button class="btn primary full" onclick="unlock()" style="background:#ffffff;color:#0f766e;font-weight:900;padding:16px;border-radius:18px;font-size:18px;">Desbloquear</button><button class="btn" id="bioBtn" onclick="tryBiometric()" style="background:#ffffff18;color:#fff;display:none">🔐 Usar biometria</button><div class="error" id="pinError"></div></div></div>
+
+<script>
+const KEY='vidaFinanceira_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{user:null,pin:null,settings:{dark:false,eye:false,font:'system-ui',fontSize:16,autoLock:0,biometric:false},categories:['🏠 Moradia','🛒 Alimentação','🚗 Transporte','💊 Saúde','🎉 Lazer','🛍️ Compras','🎓 Educação','💼 Trabalho','💰 Salário','📈 Investimentos','🏦 Banco','💵 Dinheiro','💳 Cartão','📦 Outros'],payments:['💠 Pix','💵 Dinheiro','💳 Débito','💳 Crédito','🧾 Boleto','🏦 Transferência'],accounts:[],cards:[],transactions:[],goals:[],budgets:[],bills:[]};
+let locked=false, eye=false, calc='0', calcNew=true, pendingReceipt=null;
+const BRL=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function greeting(){let h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+
+function ensureData(){db.categories=db.categories||['🏠 Moradia','🛒 Alimentação','🚗 Transporte','💊 Saúde','🎉 Lazer','🛍️ Compras','🎓 Educação','💼 Trabalho','💰 Salário','📈 Investimentos','🏦 Banco','💵 Dinheiro','💳 Cartão','📦 Outros'];db.payments=db.payments||['💠 Pix','💵 Dinheiro','💳 Débito','💳 Crédito','🧾 Boleto','🏦 Transferência'];db.reminders=db.reminders||[];db.profile=db.profile||{name:db.user||'',address:'',job:'',salary:0,company:''}}
+function saveProfile(){ensureData();db.profile={name:document.getElementById('profileName').value.trim(),address:document.getElementById('profileAddress').value.trim(),job:document.getElementById('profileJob').value.trim(),salary:num(document.getElementById('profileSalary').value),company:document.getElementById('profileCompany').value.trim()};db.user=db.profile.name||db.user;save();render();updateProfileSummary();toast('Perfil salvo')}
+function renderProfile(){ensureData();let p=db.profile;['profileName','profileAddress','profileJob','profileSalary','profileCompany'].forEach((id,i)=>{let e=document.getElementById(id);if(e)e.value=[p.name,p.address,p.job,p.salary||'',p.company][i]});updateProfileSummary();}
+function updateProfileSummary(){ensureData();let sum=document.getElementById('profileSummary');if(sum){sum.textContent=db.profile.name||db.user||'Toque para preencher o perfil';}}
+function toggleProfileDetails(){let det=document.getElementById('profileDetails'),icon=document.getElementById('profileToggleIcon');if(det.style.display==='none'||!det.style.display){det.style.display='block';icon.textContent='▲';}else{det.style.display='none';icon.textContent='▼';}}
+function buildPinPad(){let box=document.getElementById('pinPad');if(!box)return;box.innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','C'].map(k=>`<button onclick="pinKey('${k}')">${k}</button>`).join('')}
+function pinKey(k){let x=document.getElementById('pinInput');if(k==='C')x.value='';else if(k==='⌫')x.value=x.value.slice(0,-1);else if(x.value.length<8)x.value+=k}
+function setupPin(){openModal('🔐 Proteja seu aplicativo',`<p>Crie um PIN de 4, 6 ou 8 dígitos.</p><input id="newPin" inputmode="numeric" maxlength="8" placeholder="PIN"><input id="newPin2" inputmode="numeric" maxlength="8" placeholder="Confirme o PIN" style="margin-top:8px"><button class="btn primary full" onclick="savePin()" style="margin-top:12px">Ativar segurança</button><button class="btn full" onclick="closeModal()" style="margin-top:7px">Agora não</button>`)}
+function addReminder(){ensureData();let d=document.getElementById('calendarDate').value||today(),n=document.getElementById('remName').value.trim(),tm=document.getElementById('remTime').value||'09:00';if(!n)return toast('Digite o lembrete');db.reminders.push({id:crypto.randomUUID(),date:d,time:tm,name:n});save();renderReminders();toast('Lembrete criado')}
+function renderReminders(){ensureData();let box=document.getElementById('reminders');if(!box)return;box.innerHTML=db.reminders.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(r=>`<div class="item"><div>🔔 <b>${esc(r.name)}</b><br><small>${r.date} • ${r.time}</small></div><button class="iconbtn" onclick="deleteReminder('${r.id}')">🗑️</button></div>`).join('')||'<p class="muted">Nenhum lembrete.</p>'}
+function deleteReminder(id){db.reminders=db.reminders.filter(r=>r.id!==id);save();renderReminders()}
+
+// Gerenciamento permanente de Categorias e Formas de Pagamento com Edição e Exclusão diretas
+function manageCategories(){
+  ensureData();
+  openModal('🗂️ Gerenciar Categorias', `
+    <p class="muted">Adicione, edite ou remova categorias permanentemente.</p>
+    <div id="catManagementList" class="list" style="margin-bottom:12px;">
+      ${db.categories.map((c, i) => `
+        <div class="item">
+          <input type="text" id="catInput_${i}" value="${esc(c)}" onchange="updateCategoryItem(${i}, this.value)">
+          <button class="btn danger" style="padding:8px 12px; margin-left:8px;" onclick="deleteCategoryItem(${i})">Excluir</button>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <input type="text" id="newCatName" placeholder="Nova categoria (ex: 💻 Freelance)">
+      <button class="btn primary" onclick="addNewCategoryItem()">Adicionar</button>
+    </div>
+    <button class="btn secondary full" onclick="closeModal(); render(); toast('Categorias salvas com sucesso!')" style="margin-top:15px;">Concluir</button>
+  `);
+}
+
+function updateCategoryItem(index, value){
+  ensureData();
+  if(value.trim()){
+    db.categories[index] = value.trim();
+    save();
+  }
+}
+
+function deleteCategoryItem(index){
+  ensureData();
+  if(db.categories.length <= 1){
+    return toast('Você precisa ter pelo menos uma categoria.');
+  }
+  db.categories.splice(index, 1);
+  save();
+  manageCategories(); // Recarrega o modal atualizado
+  toast('Categoria excluída permanentemente.');
+}
+
+function addNewCategoryItem(){
+  ensureData();
+  let input = document.getElementById('newCatName');
+  let val = input ? input.value.trim() : '';
+  if(!val) return toast('Digite o nome da nova categoria.');
+  if(db.categories.includes(val)) return toast('Esta categoria já existe.');
+  db.categories.push(val);
+  save();
+  manageCategories();
+  toast('Nova categoria salva permanentemente.');
+}
+
+function managePayments(){
+  ensureData();
+  openModal('💳 Gerenciar Formas de Pagamento', `
+    <p class="muted">Adicione, edite ou remova formas de pagamento permanentemente.</p>
+    <div id="payManagementList" class="list" style="margin-bottom:12px;">
+      ${db.payments.map((p, i) => `
+        <div class="item">
+          <input type="text" id="payInput_${i}" value="${esc(p)}" onchange="updatePaymentItem(${i}, this.value)">
+          <button class="btn danger" style="padding:8px 12px; margin-left:8px;" onclick="deletePaymentItem(${i})">Excluir</button>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <input type="text" id="newPayName" placeholder="Nova forma (ex: 🎟️ Ticket)">
+      <button class="btn primary" onclick="addNewPaymentItem()">Adicionar</button>
+    </div>
+    <button class="btn secondary full" onclick="closeModal(); render(); toast('Formas de pagamento salvas com sucesso!')" style="margin-top:15px;">Concluir</button>
+  `);
+}
+
+function updatePaymentItem(index, value){
+  ensureData();
+  if(value.trim()){
+    db.payments[index] = value.trim();
+    save();
+  }
+}
+
+function deletePaymentItem(index){
+  ensureData();
+  if(db.payments.length <= 1){
+    return toast('Você precisa ter pelo menos uma forma de pagamento.');
+  }
+  db.payments.splice(index, 1);
+  save();
+  managePayments();
+  toast('Forma de pagamento excluída permanentemente.');
+}
+
+function addNewPaymentItem(){
+  ensureData();
+  let input = document.getElementById('newPayName');
+  let val = input ? input.value.trim() : '';
+  if(!val) return toast('Digite o nome da nova forma de pagamento.');
+  if(db.payments.includes(val)) return toast('Esta forma de pagamento já existe.');
+  db.payments.push(val);
+  save();
+  managePayments();
+  toast('Nova forma de pagamento salva permanentemente.');
+}
+
+function manageCards(){openCardsManager()}
+function openCardsManager(){ensureData();openModal('💳 Cartões de crédito',`<div class="actions"><button class="btn primary" onclick="newCardForm()">+ Novo cartão</button></div><div class="list">${db.cards.map(c=>`<div class="item"><div>💳 <b>${esc(c.name)}</b><br><small>Venc. ${c.due} • Fecha ${c.close} • Limite ${BRL(c.limit)}</small></div><div><b class="numeric-value">${BRL(c.invoice||0)}</b><br><button class="iconbtn" onclick="editCardForm('${c.id}')">✏️</button><button class="iconbtn" onclick="deleteCard('${c.id}')">🗑️</button></div></div>`).join('')||'<p class="muted">Nenhum cartão.</p>'}</div>`)}
+function newCardForm(){openCardForm(null)}
+function editCardForm(id){openCardForm(db.cards.find(c=>c.id===id))}
+function openCardForm(c){openModal(c?'✏️ Editar cartão':'💳 Novo cartão',`<label>Nome do cartão</label><input id="cardName" value="${c?esc(c.name):''}"><label>Limite total</label><input id="cardLimit" inputmode="decimal" value="${c?.limit||''}"><label>Valor da fatura do mês</label><input id="cardInvoice" inputmode="decimal" value="${c?.invoice||''}"><div class="grid2"><div><label>Data de fechamento</label><input id="cardClose" type="number" min="1" max="31" value="${c?.close||10}"></div><div><label>Data de vencimento</label><input id="cardDue" type="number" min="1" max="31" value="${c?.due||17}"></div></div><label>Lembrete da fatura (dias antes)</label><input id="cardReminder" type="number" min="0" max="30" value="${c?.reminder||5}"><div class="actions"><button class="btn primary" onclick="saveCardForm('${c?.id||''}')">Salvar</button>${c?`<button class="btn danger" onclick="deleteCard('${c.id}')">Excluir</button>`:''}</div>`)}
+function saveCardForm(id){let n=document.getElementById('cardName').value.trim();if(!n)return toast('Informe o nome do cartão');let c={id:id||crypto.randomUUID(),name:n,limit:num(document.getElementById('cardLimit').value),invoice:num(document.getElementById('cardInvoice').value),close:Number(document.getElementById('cardClose').value),due:Number(document.getElementById('cardDue').value),reminder:Number(document.getElementById('cardReminder').value)};if(id)db.cards=db.cards.map(x=>x.id===id?c:x);else db.cards.push(c);save();closeModal();render();toast('Cartão salvo')}
+function deleteCard(id){if(!confirm('Excluir este cartão?'))return;db.cards=db.cards.filter(c=>c.id!==id);save();closeModal();render();toast('Cartão excluído')}
+function init(){
+  ensureData();
+  document.body.setAttribute('data-theme', db.settings.dark ? 'dark' : 'light');
+  document.body.style.fontFamily=db.settings.font;document.body.style.fontSize=db.settings.fontSize+'px'; eye=!!db.settings.eye;
+  document.getElementById('greeting').textContent=greeting(); document.getElementById('userGreeting').textContent=db.user?`${db.user}! 👋`:'Vamos cuidar das suas finanças?';
+  document.getElementById('darkMode').checked=!!db.settings.dark;document.getElementById('eyeAuto').checked=!!db.settings.eye;document.getElementById('fontChoice').value=db.settings.font;document.getElementById('fontSize').value=db.settings.fontSize;document.getElementById('autoLock').value=db.settings.autoLock||0;
+  render(); renderProfile(); renderReminders(); buildPinPad(); applyEye(); updateThemeUI();
+  if(!db.user) firstName(); else if(db.pin) showLock();
+}
+function firstName(){openModal('Bem-vindo! 👋',`<p>Como podemos chamar você?</p><input id="firstName" placeholder="Seu nome"><button class="btn primary full" onclick="finishSetup()" style="margin-top:12px">Continuar</button>`)}
+function finishSetup(){let n=document.getElementById('firstName').value.trim();if(!n)return toast('Digite seu nome');db.user=n;db.profile.name=n;save();closeModal();render();setTimeout(setupPin,250)}
+function setupPin(){openModal('🔐 Proteja seu aplicativo',`<p>Crie um PIN de 4, 6 ou 8 dígitos.</p><input id="newPin" inputmode="numeric" maxlength="8" placeholder="PIN"><input id="newPin2" inputmode="numeric" maxlength="8" placeholder="Confirme o PIN" style="margin-top:8px"><button class="btn primary full" onclick="savePin()" style="margin-top:12px">Ativar segurança</button><button class="btn full" onclick="closeModal()" style="margin-top:7px">Agora não</button>`)}
+function savePin(){let a=document.getElementById('newPin').value,b=document.getElementById('newPin2').value;if(!/^\d{4}(\d{2})?(\d{2})?$/.test(a)||a!==b)return toast('Use 4, 6 ou 8 dígitos iguais nos dois campos');db.pin=a;save();closeModal();toast('PIN ativado');showLock()}
+function showLock(){buildPinPad();document.getElementById('lockWelcome').textContent=`Olá, ${db.user}! Digite seu PIN.`;document.getElementById('lock').classList.add('show');document.getElementById('pinInput').focus()}
+function unlock(){let p=document.getElementById('pinInput').value;if(p===db.pin){document.getElementById('lock').classList.remove('show');document.getElementById('pinInput').value='';document.getElementById('pinError').textContent='';lastActive=Date.now()}else document.getElementById('pinError').textContent='PIN incorreto.'}
+function changePin(){let a=prompt('Digite o PIN atual:');if(a!==db.pin)return toast('PIN atual incorreto');let n=prompt('Novo PIN (4, 6 ou 8 dígitos):');if(!/^\d{4}(\d{2})?(\d{2})?$/.test(n||''))return toast('PIN inválido');db.pin=n;save();toast('PIN alterado')}
+function applyEye(){document.getElementById('app').classList.toggle('hide-values',eye);document.getElementById('eyeBtn').textContent=eye?'🙈':'👁️'}
+document.getElementById('eyeBtn').onclick=()=>{eye=!eye;applyEye()}
+
+function updateThemeUI() {
+  const isDark = !!db.settings.dark;
+  document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('darkMode').checked = isDark;
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.textContent = isDark ? '☀️' : '🌙';
+  }
+}
+
+function toggleDark(){
+  db.settings.dark = document.getElementById('darkMode').checked;
+  updateThemeUI();
+  save();
+}
+
+function toggleThemeQuick() {
+  db.settings.dark = !db.settings.dark;
+  updateThemeUI();
+  save();
+}
+
+document.getElementById('themeToggleBtn').onclick = toggleThemeQuick;
+
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p+'Page').classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>{let p=b.dataset.page;if(p==='transaction')openTransaction();else showPage(p)})
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openReceiptModal(title,body){document.getElementById('receiptModalTitle').textContent=title;document.getElementById('receiptModalBody').innerHTML=body;document.getElementById('receiptModal').classList.add('open')}
+function closeReceiptModal(){document.getElementById('receiptModal').classList.remove('open')}
+function handleReceiptFile(e){
+  let f=e.target.files[0]; if(!f) return;
+  if(f.size>8*1024*1024){toast('Arquivo muito grande (máx. 8MB)');e.target.value='';return}
+  let r=new FileReader();
+  r.onload=()=>{pendingReceipt={name:f.name,type:f.type||'',data:r.result};updateReceiptBox();toast('Comprovante anexado')};
+  r.onerror=()=>toast('Não foi possível ler o arquivo');
+  r.readAsDataURL(f);
+}
+function updateReceiptBox(){let box=document.getElementById('receiptBox');if(box)box.innerHTML=renderReceiptBox(pendingReceipt)}
+function renderReceiptBox(rec){
+  if(!rec) return '<p class="muted" style="margin:2px 0 6px">Nenhum comprovante anexado.</p>';
+  let isImg=(rec.type||'').startsWith('image/');
+  return `<div class="item" style="cursor:pointer" onclick="viewPendingReceipt()"><div class="left"><div class="avatar">${isImg?'🖼️':'📄'}</div><div><b>${esc(rec.name||'Comprovante')}</b><br><small class="muted">Toque para visualizar</small></div></div><button class="iconbtn" onclick="event.stopPropagation();removePendingReceipt()">🗑️</button></div>`;
+}
+function removePendingReceipt(){pendingReceipt=null;updateReceiptBox();document.getElementById('tPhoto').value='';toast('Comprovante removido')}
+function viewPendingReceipt(){if(pendingReceipt)showReceipt(pendingReceipt)}
+function viewReceipt(id){let t=db.transactions.find(x=>x.id===id);if(t&&t.receipt)showReceipt(t.receipt);else toast('Nenhum comprovante salvo')}
+function showReceipt(rec){
+  let isImg=(rec.type||'').startsWith('image/'),isPdf=rec.type==='application/pdf',body;
+  if(isImg) body=`<img class="receipt-thumb" src="${rec.data}" alt="${esc(rec.name||'Comprovante')}">`;
+  else if(isPdf) body=`<iframe src="${rec.data}" style="width:100%;height:65vh;border:0;border-radius:14px;background:#fff"></iframe><a class="btn secondary full" style="margin-top:10px" href="${rec.data}" download="${esc(rec.name||'comprovante.pdf')}">⬇️ Baixar PDF</a>`;
+  else body=`<div class="notice">Este tipo de arquivo não pode ser pré-visualizado aqui.</div><a class="btn primary full" style="margin-top:10px" href="${rec.data}" download="${esc(rec.name||'comprovante')}">⬇️ Abrir / baixar comprovante</a>`;
+  openReceiptModal('🧾 '+esc(rec.name||'Comprovante'),body);
+}
+function openTransaction(type='expense',id=null){
+ let t=id?db.transactions.find(x=>x.id===id):null; type=t?.type||type;
+ pendingReceipt=t?.receipt||null;
+ openModal(t?'Editar lançamento':'Novo lançamento',`<label>Tipo</label><select id="tType"><option value="expense" ${type==='expense'?'selected':''}>Despesa</option><option value="income" ${type==='income'?'selected':''}>Receita</option><option value="transfer" ${type==='transfer'?'selected':''}>Transferência</option></select>
+ <label>Valor</label><input id="tValue" inputmode="decimal" placeholder="0,00" value="${t?.value||''}">
+ <label>Descrição</label><input id="tDesc" placeholder="Ex.: Supermercado" value="${t?.desc||''}">
+ <div class="grid2"><div><label>Categoria</label><select id="tCat">${(db.categories||[]).map(c=>`<option ${t?.cat===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label>Data</label><input id="tDate" type="date" value="${t?.date||today()}"></div></div>
+ <div class="grid2"><div><label>Conta</label><select id="tAccount"><option>Carteira</option>${db.accounts.map(a=>`<option ${t?.account===a.name?'selected':''}>${a.name}</option>`).join('')}</select></div><div><label>Status</label><select id="tStatus"><option ${t?.status!=='pending'?'selected':''}>Pago</option><option value="pending" ${t?.status==='pending'?'selected':''}>Pendente</option></select></div></div>
+ <label>Forma de pagamento</label><select id="tPay">${(db.payments||[]).map(p=>`<option ${t?.pay===p?'selected':''}>${p}</option>`).join('')}</select>
+ <label>Observação</label><textarea id="tObs" placeholder="Opcional">${t?.obs||''}</textarea>
+ <label>Comprovante</label><div id="receiptBox">${renderReceiptBox(pendingReceipt)}</div><input id="tPhoto" type="file" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt" onchange="handleReceiptFile(event)">
+ <div class="actions"><button class="btn primary" onclick="saveTransaction('${t?.id||''}')">Salvar</button>${t?`<button class="btn danger" onclick="deleteTransaction('${t.id}')">Excluir</button>`:''}<button class="btn secondary" onclick="closeModal()">Cancelar</button></div>`)
+}
+function num(v){return parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0}
+function saveTransaction(id){
+ let v=num(document.getElementById('tValue').value),d=document.getElementById('tDesc').value.trim();if(!v||!d)return toast('Informe valor e descrição');
+ let x={id:id||crypto.randomUUID(),type:document.getElementById('tType').value,value:v,desc:d,cat:document.getElementById('tCat').value,date:document.getElementById('tDate').value,account:document.getElementById('tAccount').value,status:document.getElementById('tStatus').value,pay:document.getElementById('tPay').value,obs:document.getElementById('tObs').value,receipt:pendingReceipt||null};
+ if(id) db.transactions=db.transactions.map(t=>t.id===id?x:t);else db.transactions.unshift(x);save();closeModal();pendingReceipt=null;render();toast(id?'Lançamento atualizado':'Lançamento salvo')}
+function deleteTransaction(id){if(confirm('Excluir este lançamento?')){db.transactions=db.transactions.filter(x=>x.id!==id);save();closeModal();render();toast('Excluído')}}
+function openGoal(){openModal('🎯 Nova meta',`<label>Nome da meta</label><input id="gName" placeholder="Ex.: Reserva de emergência"><label>Valor alvo</label><input id="gTarget" inputmode="decimal" placeholder="10000"><label>Valor já guardado</label><input id="gSaved" inputmode="decimal" placeholder="0"><label>Prazo</label><input id="gDate" type="date"><button class="btn primary full" onclick="saveGoal()" style="margin-top:12px">Criar meta</button>`)}
+function saveGoal(){let n=document.getElementById('gName').value.trim(),target=num(document.getElementById('gTarget').value),saved=num(document.getElementById('gSaved').value);if(!n||!target)return toast('Preencha nome e valor');db.goals.push({id:crypto.randomUUID(),name:n,target,saved,date:document.getElementById('gDate').value});save();closeModal();render()}
+function openBudget(){openModal('💰 Novo orçamento',`<label>Categoria</label><select id="bCat">${['Alimentação','Moradia','Transporte','Saúde','Lazer','Compras','Educação','Outros'].map(x=>`<option>${x}</option>`).join('')}</select><label>Limite mensal</label><input id="bVal" inputmode="decimal" placeholder="800"><button class="btn primary full" onclick="saveBudget()" style="margin-top:12px">Criar orçamento</button>`)}
+function saveBudget(){let cat=document.getElementById('bCat').value,val=num(document.getElementById('bVal').value);if(!val)return toast('Informe o limite');db.budgets.push({id:crypto.randomUUID(),cat,val});save();closeModal();render()}
+function openBill(){openModal('📅 Nova conta',`<label>Descrição</label><input id="billName" placeholder="Ex.: Internet"><label>Valor</label><input id="billVal" inputmode="decimal" placeholder="100"><div class="grid2"><div><label>Vencimento</label><input id="billDate" type="date" value="${today()}"></div><div><label>Tipo</label><select id="billType"><option>Pagar</option><option>Receber</option></select></div></div><button class="btn primary full" onclick="saveBill()" style="margin-top:12px">Salvar conta</button>`)}
+function saveBill(){let n=document.getElementById('billName').value.trim(),v=num(document.getElementById('billVal').value);if(!n||!v)return toast('Preencha os dados');db.bills.push({id:crypto.randomUUID(),name:n,value:v,date:document.getElementById('billDate').value,type:document.getElementById('billType').value,paid:false});save();closeModal();render()}
+
+// Histórico de movimentações aprimorado com opção de alternar entre "Todos os lançamentos" e "Todas as despesas"
+function openHistoryModal(filterType = 'all'){
+  let transactionsList = db.transactions;
+  if(filterType === 'expense'){
+    transactionsList = db.transactions.filter(t => t.type === 'expense');
+  }
+
+  let htmlContent = `
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <button class="btn ${filterType === 'all' ? 'primary' : 'secondary'}" style="flex:1" onclick="openHistoryModal('all')">Ver Todos</button>
+      <button class="btn ${filterType === 'expense' ? 'primary' : 'secondary'}" style="flex:1" onclick="openHistoryModal('expense')">Ver Despesas</button>
+    </div>
+    <div class="list" style="max-height:60vh; overflow-y:auto;">
+      ${transactionsList.map(t=>`
+        <div class="item" onclick="closeModal(); openTransaction('${t.type}','${t.id}')">
+          <div class="left">
+            <div class="avatar">${t.type==='income'?'💰':t.type==='transfer'?'🔄':'🧾'}</div>
+            <div><b>${esc(t.desc)}</b><br><small class="muted">${esc(t.cat)} • ${t.date}</small></div>
+          </div>
+          <div class="amount numeric-value ${t.type==='income'?'income':t.type==='expense'?'expense':''}">
+            ${t.type==='income'?'+':t.type==='expense'?'-':''}${BRL(t.value)}
+          </div>
+        </div>
+      `).join('') || '<p class="muted">Nenhuma movimentação encontrada.</p>'}
+    </div>
+  `;
+  openModal('🧾 Histórico de Movimentações', htmlContent);
+}
+
+function render(){
+ let inc=db.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.value,0),exp=db.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.value,0),bal=inc-exp;
+ document.getElementById('balance').textContent=BRL(bal);document.getElementById('incomeTotal').textContent=BRL(inc);document.getElementById('expenseTotal').textContent=BRL(exp);document.getElementById('anaIncome').textContent=BRL(inc);document.getElementById('anaExpense').textContent=BRL(exp);
+ let score=inc?Math.max(0,Math.min(100,Math.round(100-(exp/inc*55)))):0;document.getElementById('health').textContent=score+'/100';document.getElementById('healthBar').style.width=score+'%';document.getElementById('healthText').textContent=score>=75?'Seu fluxo está saudável. Continue controlando os gastos.':score>=50?'Atenção: acompanhe seus gastos e seu orçamento.':'Reduza despesas e acompanhe o saldo para recuperar o equilíbrio.';
+ document.getElementById('goalTotal').textContent=db.goals.length;document.getElementById('cardTotal').textContent=BRL(db.cards.reduce((s,c)=>s+(c.invoice||0),0));
+ document.getElementById('recent').innerHTML=db.transactions.slice(0,7).map(t=>`<div class="item" onclick="openTransaction('${t.type}','${t.id}')"><div class="left"><div class="avatar">${t.type==='income'?'💰':t.type==='transfer'?'🔄':'🧾'}</div><div><b>${esc(t.desc)}</b><br><small class="muted">${esc(t.cat)} • ${t.date}</small></div></div><div class="amount numeric-value ${t.type==='income'?'income':t.type==='expense'?'expense':''}">${t.type==='income'?'+':t.type==='expense'?'-':''}${BRL(t.value)}</div></div>`).join('')||'<p class="muted">Nenhuma movimentação ainda.</p>';
+ document.getElementById('upcoming').innerHTML=db.bills.filter(b=>!b.paid).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5).map(b=>`<div class="item"><div class="left"><div class="avatar">📅</div><div><b>${esc(b.name)}</b><br><small class="muted">${b.type} • ${b.date}</small></div></div><div class="amount numeric-value">${BRL(b.value)}</div></div>`).join('')||'<p class="muted">Nenhuma conta pendente.</p>';
+ document.getElementById('goals').innerHTML=db.goals.map(g=>{let p=Math.min(100,g.saved/g.target*100);return `<div class="item"><div style="width:100%"><div style="display:flex;justify-content:space-between"><b>${esc(g.name)}</b><span><button class="iconbtn" style="width:34px;height:34px" onclick="editGoal('${g.id}')">✏️</button><button class="iconbtn" style="width:34px;height:34px" onclick="deleteGoal('${g.id}')">🗑️</button></span></div><div class="muted numeric-value">${BRL(g.saved)} / ${BRL(g.target)}</div><div class="progress"><i style="width:${p}%"></i></div></div></div>`}).join('')||'<p class="muted">Crie sua primeira meta.</p>';
+ let month=db.transactions.filter(t=>t.type==='expense'&&t.date.slice(0,7)===today().slice(0,7));document.getElementById('budgets').innerHTML=db.budgets.map(b=>{let spent=month.filter(t=>t.cat===b.cat).reduce((s,t)=>s+t.value,0),p=Math.min(100,spent/b.val*100);return `<div class="item"><div style="width:100%"><div style="display:flex;justify-content:space-between"><b>${b.cat}</b><span><button class="iconbtn" style="width:34px;height:34px" onclick="editBudget('${b.id}')">✏️</button><button class="iconbtn" style="width:34px;height:34px" onclick="deleteBudget('${b.id}')">🗑️</button></span></div><div class="muted numeric-value">${BRL(spent)} / ${BRL(b.val)} • ${Math.round(p)}%</div><div class="progress"><i style="width:${p}%"></i></div></div></div>`}).join('')||'<p class="muted">Crie orçamentos para controlar categorias.</p>';
+ document.getElementById('bills').innerHTML=db.bills.map(b=>`<div class="item"><div><b>${esc(b.name)}</b><br><small class="muted">${b.date} • ${b.type}</small></div><div style="text-align:right"><b class="numeric-value">${BRL(b.value)}</b><div><button class="btn secondary" onclick="markBill('${b.id}')">${b.paid?'Pago':'Marcar pago'}</button><button class="iconbtn" style="width:34px;height:34px" onclick="editBill('${b.id}')">✏️</button><button class="iconbtn" style="width:34px;height:34px" onclick="deleteBill('${b.id}')">🗑️</button></div></div></div>`).join('')||'<p class="muted">Nenhuma conta cadastrada.</p>';
+ renderAnalysis(inc,exp);applyEye();updateProfileSummary();
+}
+function renderAnalysis(inc,exp){
+ let map={};db.transactions.filter(t=>t.type==='expense').forEach(t=>map[t.cat]=(map[t.cat]||0)+t.value);let arr=Object.entries(map).sort((a,b)=>b[1]-a[1]);
+ document.getElementById('categories').innerHTML=arr.map(([k,v])=>`<div class="item"><b>${esc(k)}</b><span class="numeric-value">${BRL(v)}</span></div>`).join('')||'<p class="muted">Sem despesas cadastradas.</p>';
+ let ins=[];if(inc&&exp>inc)ins.push('⚠️ Suas despesas estão acima das receitas.');if(inc&&exp<=inc)ins.push('✅ Suas despesas estão abaixo das receitas.');if(arr[0])ins.push(`💡 Sua maior categoria é ${arr[0][0]} com ${BRL(arr[0][1])}.`);if(db.goals.length)ins.push(`🎯 Você possui ${db.goals.length} meta(s) financeira(s).`);ins.push('🔒 Seus dados financeiros permanecem no armazenamento local deste aplicativo.');document.getElementById('insights').innerHTML=ins.map(x=>`<div class="notice">${x}</div>`).join('');
+ let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let max=Math.max(inc,exp,1);
+ ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
+ ctx.font='bold 20px system-ui';ctx.fillText('Receitas × despesas',20,30);ctx.font='16px system-ui';ctx.fillText('Receitas  '+BRL(inc),20,65);ctx.fillText('Despesas  '+BRL(exp),20,95);
+ ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--primary');ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(25,135);ctx.lineTo(25+500*(inc/max),135);ctx.stroke();ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--danger');ctx.beginPath();ctx.moveTo(25,175);ctx.lineTo(25+500*(exp/max),175);ctx.stroke()
+}
+function markBill(id){let b=db.bills.find(x=>x.id===id);if(b)b.paid=!b.paid;save();render()}
+function editGoal(id){const g=db.goals.find(x=>x.id===id);if(!g)return;openModal('✏️ Editar meta',`<label>Nome</label><input id="gName" value="${esc(g.name)}"><label>Valor alvo</label><input id="gTarget" inputmode="decimal" value="${g.target}"><label>Já guardado</label><input id="gSaved" inputmode="decimal" value="${g.saved}"><label>Prazo</label><input id="gDate" type="date" value="${g.date||''}"><div class="actions"><button class="btn primary" onclick="updateGoal('${id}')">Salvar</button><button class="btn danger" onclick="deleteGoal('${id}')">Excluir</button></div>`)}
+function updateGoal(id){const g=db.goals.find(x=>x.id===id);g.name=document.getElementById('gName').value.trim();g.target=num(document.getElementById('gTarget').value);g.saved=num(document.getElementById('gSaved').value);g.date=document.getElementById('gDate').value;save();closeModal();render();toast('Meta atualizada')}
+function deleteGoal(id){if(!confirm('Excluir esta meta?'))return;db.goals=db.goals.filter(x=>x.id!==id);save();closeModal();render();toast('Meta excluída')}
+function editBudget(id){const b=db.budgets.find(x=>x.id===id);openModal('✏️ Editar orçamento',`<label>Categoria</label><select id="bCat">${['Alimentação','Moradia','Transporte','Saúde','Lazer','Compras','Educação','Outros'].map(x=>`<option ${x===b.cat?'selected':''}>${x}</option>`).join('')}</select><label>Limite mensal</label><input id="bVal" inputmode="decimal" value="${b.val}"><div class="actions"><button class="btn primary" onclick="updateBudget('${id}')">Salvar</button><button class="btn danger" onclick="deleteBudget('${id}')">Excluir</button></div>`)}
+function updateBudget(id){const b=db.budgets.find(x=>x.id===id);b.cat=document.getElementById('bCat').value;b.val=num(document.getElementById('bVal').value);save();closeModal();render();toast('Orçamento atualizado')}
+function deleteBudget(id){if(!confirm('Excluir este orçamento?'))return;db.budgets=db.budgets.filter(x=>x.id!==id);save();closeModal();render();toast('Orçamento excluído')}
+function editBill(id){const b=db.bills.find(x=>x.id===id);openModal('✏️ Editar conta',`<label>Descrição</label><input id="billName" value="${esc(b.name)}"><label>Valor</label><input id="billVal" inputmode="decimal" value="${b.value}"><div class="grid2"><div><label>Vencimento</label><input id="billDate" type="date" value="${b.date}"></div><div><label>Tipo</label><select id="billType"><option ${b.type==='Pagar'?'selected':''}>Pagar</option><option ${b.type==='Receber'?'selected':''}>Receber</option></select></div></div><div class="actions"><button class="btn primary" onclick="updateBill('${id}')">Salvar</button><button class="btn danger" onclick="deleteBill('${id}')">Excluir</button></div>`)}
+function updateBill(id){const b=db.bills.find(x=>x.id===id);b.name=document.getElementById('billName').value.trim();b.value=num(document.getElementById('billVal').value);b.date=document.getElementById('billDate').value;b.type=document.getElementById('billType').value;save();closeModal();render();toast('Conta atualizada')}
+function deleteBill(id){if(!confirm('Excluir esta conta?'))return;db.bills=db.bills.filter(x=>x.id!==id);save();closeModal();render();toast('Conta excluída')}
+function saveSettings(){db.settings.font=document.getElementById('fontChoice').value;db.settings.fontSize=Number(document.getElementById('fontSize').value);db.settings.autoLock=Number(document.getElementById('autoLock').value);db.settings.eye=document.getElementById('eyeAuto').checked;eye=db.settings.eye;save();document.body.style.fontFamily=db.settings.font;document.body.style.fontSize=db.settings.fontSize+'px';applyEye()}
+function applyFont(){document.body.style.fontSize=document.getElementById('fontSize').value+'px';db.settings.fontSize=Number(document.getElementById('fontSize').value);save()}
+async function tryBiometric(){if(!window.PublicKeyCredential||!navigator.credentials)return toast('Este celular/ambiente não disponibilizou biometria para o HTML.');try{let supported=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();if(!supported)return toast('Biometria não disponível neste ambiente.');toast('Biometria disponível. Para desbloqueio por digital no APK, vincule este HTML a um componente nativo Android/WebView.')}catch(e){toast('Biometria não pôde ser acessada neste ambiente.')}}
+function openSearch(){openModal('🔎 Buscar movimentações',`<input id="search" placeholder="Digite mercado, salário, aluguel..."><div id="searchResults" class="list" style="margin-top:12px"></div>`);document.getElementById('search').oninput=searchNow}
+function searchNow(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('searchResults').innerHTML=db.transactions.filter(t=>(t.desc+' '+t.cat+' '+t.account).toLowerCase().includes(q)).map(t=>`<div class="item"><div><b>${esc(t.desc)}</b><br><small>${t.date} • ${t.cat}</small></div><b>${BRL(t.value)}</b></div>`).join('')||'<p class="muted">Nenhum resultado.</p>'}
+function calcKey(k){let d=document.getElementById('calcDisplay');if(k==='C'){calc='0';calcNew=true}else if(k==='='){try{calc=String(Function('return '+calc)());calcNew=true}catch{calc='Erro'}}else{if(calcNew&&/[0-9.]/.test(k))calc='';calcNew=false;calc+=k}d.value=calc}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;y'}[m]))}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vida-financeira-backup.json';a.click();toast('Backup exportado')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.transactions||!x.settings)throw 0;db=x;save();location.reload()}catch{toast('Backup inválido')}};r.readAsText(f)}
+function exportCSV(){let rows=[['Data','Tipo','Descrição','Categoria','Valor','Conta','Pagamento'],...db.transactions.log?[]:db.transactions.map(t=>[t.date,t.type,t.desc,t.cat,t.value,t.account,t.pay])];let csv=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(';')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='movimentacoes.csv';a.click();toast('CSV exportado')}
+let lastActive=Date.now();['click','touchstart','keydown'].forEach(e=>document.addEventListener(e,()=>lastActive=Date.now(),{passive:true}));setInterval(()=>{let m=Number(db.settings.autoLock||0);if(db.pin&&m&&Date.now()-lastActive>m*60000&&!document.getElementById('lock').classList.contains('show'))showLock()},15000);
+init();
+</script>
+</body>
+</html>
